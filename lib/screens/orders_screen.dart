@@ -88,13 +88,20 @@ class _OrdersScreenState extends State<OrdersScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Order #${order.orderNumber}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  'Order #${order.orderNumber}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
-              Text('£${order.total.toStringAsFixed(2)}'),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  '£${order.total.toStringAsFixed(2)}',
+                  textAlign: TextAlign.end,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 4),

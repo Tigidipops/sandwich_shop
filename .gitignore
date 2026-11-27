@@ -40,3 +40,5 @@ southsea_cinema_private/
 # Flutter portable package repos
 flutter_vscode_package/
 flutter_vscode_package_private/
+# Widget Preview related
+.widget_preview/

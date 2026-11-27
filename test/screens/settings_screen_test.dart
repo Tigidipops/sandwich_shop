@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sandwich_shop/models/text_size_preset.dart';
 import 'package:sandwich_shop/screens/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -19,6 +20,7 @@ void main() {
       prefAddress: 'Portsmouth Guildhall, PO1 2AJ',
       prefEmail: 'abdul.kadir@portsmouthcc.gov.uk',
       prefNewsletter: true,
+      prefTextSize: TextSizePreset.large.storageValue,
     });
     await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
     await tester.pumpAndSettle();
@@ -28,6 +30,11 @@ void main() {
     expect(find.text('abdul.kadir@portsmouthcc.gov.uk'), findsOneWidget);
     final Switch switchWidget = tester.widget<Switch>(find.byType(Switch));
     expect(switchWidget.value, isTrue);
+    final RadioGroup<TextSizePreset> radioGroup =
+        tester.widget<RadioGroup<TextSizePreset>>(
+      find.byType(RadioGroup<TextSizePreset>),
+    );
+    expect(radioGroup.groupValue, TextSizePreset.large);
   });
 
   testWidgets('SettingsScreen displays form fields and switches', (
@@ -40,6 +47,40 @@ void main() {
     expect(find.byType(TextField), findsNWidgets(3));
     expect(find.byType(Switch), findsOneWidget);
     expect(find.text('Save Settings'), findsOneWidget);
+  });
+
+  testWidgets('SettingsScreen displays text size preset choices', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Text size'), findsOneWidget);
+    expect(find.text('Small'), findsOneWidget);
+    expect(find.text('Default'), findsOneWidget);
+    expect(find.text('Large'), findsOneWidget);
+
+    final RadioGroup<TextSizePreset> radioGroup =
+        tester.widget<RadioGroup<TextSizePreset>>(
+      find.byType(RadioGroup<TextSizePreset>),
+    );
+    expect(radioGroup.groupValue, TextSizePreset.defaultSize);
+  });
+
+  testWidgets('Selecting a text size preset updates the selection', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Small'));
+    await tester.pump();
+
+    final RadioGroup<TextSizePreset> radioGroup =
+        tester.widget<RadioGroup<TextSizePreset>>(
+      find.byType(RadioGroup<TextSizePreset>),
+    );
+    expect(radioGroup.groupValue, TextSizePreset.small);
   });
 
   testWidgets('Toggling switch and saving settings updates state', (
@@ -66,6 +107,10 @@ void main() {
     await tester.pump();
     expect(tester.widget<Switch>(switchFinder).value, isTrue);
 
+    await tester.ensureVisible(find.text('Large'));
+    await tester.tap(find.text('Large'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Save Settings'));
     await tester.tap(find.text('Save Settings'));
     await tester.pumpAndSettle();
     await tester.pump();
@@ -83,6 +128,8 @@ void main() {
       'gerald.vernon-jackson@portsmouthcc.gov.uk',
     );
     expect(await prefs.getBool(prefNewsletter), isTrue);
+    expect(
+        await prefs.getString(prefTextSize), TextSizePreset.large.storageValue);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
     await tester.pumpAndSettle();
@@ -94,5 +141,10 @@ void main() {
     );
     final Switch reopenedSwitch = tester.widget<Switch>(find.byType(Switch));
     expect(reopenedSwitch.value, isTrue);
+    final RadioGroup<TextSizePreset> reopenedRadioGroup =
+        tester.widget<RadioGroup<TextSizePreset>>(
+      find.byType(RadioGroup<TextSizePreset>),
+    );
+    expect(reopenedRadioGroup.groupValue, TextSizePreset.large);
   });
 }

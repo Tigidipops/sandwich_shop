@@ -80,14 +80,15 @@ class _OrderScreenState extends State<OrderScreen> {
             const SizedBox(height: 16),
             OrderItemDisplay(_quantity, widget.sandwich.name),
             const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
               children: [
                 ElevatedButton(
                   onPressed: _increaseQuantity,
                   child: const Text('Add'),
                 ),
-                const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: _decreaseQuantity,
                   child: const Text('Remove'),
@@ -95,6 +96,21 @@ class _OrderScreenState extends State<OrderScreen> {
               ],
             ),
             const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Current order subtotal for ${widget.sandwich.name}:',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                Text(
+                  '£${(widget.sandwich.price * _quantity).toStringAsFixed(2)}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: PrimaryButton(

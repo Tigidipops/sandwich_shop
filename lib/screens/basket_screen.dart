@@ -65,7 +65,6 @@ class _BasketScreenState extends State<BasketScreen> {
   String _formatDate(DateTime now) {
     final String day = now.day.toString().padLeft(2, '0');
     final String month = now.month.toString().padLeft(2, '0');
-    final String year = now.year.toString();
     final String hour = now.hour.toString().padLeft(2, '0');
     final String minute = now.minute.toString().padLeft(2, '0');
     return '$day/$month/${now.year} $hour:$minute';
@@ -113,10 +112,12 @@ class _BasketScreenState extends State<BasketScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: style),
-          Text(value, style: style),
+          Expanded(child: Text(label, style: style)),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(value, style: style, textAlign: TextAlign.end),
+          ),
         ],
       ),
     );

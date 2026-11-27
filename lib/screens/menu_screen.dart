@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sandwich_shop/models/sandwich.dart';
 import 'package:sandwich_shop/repositories/sandwich_repository.dart';
 import 'package:sandwich_shop/widgets/basket_button.dart';
-import 'package:sandwich_shop/constants.dart';
 import 'package:sandwich_shop/widgets/sandwich_card.dart';
 import 'package:sandwich_shop/widgets/settings_button.dart';
 

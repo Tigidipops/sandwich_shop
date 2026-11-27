@@ -1,17 +1,53 @@
-# sandwich_shop
+# Sandwich Shop
 
-A new Flutter project.
+A simple Android app for browsing sandwiches and putting together an order.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Browse sandwiches with pictures, descriptions and prices.
+- Choose a sandwich and quantity, and see its subtotal before adding it to the basket.
+- Review the basket, remove items, and see the subtotal, delivery fee and total.
+- Place an order, which is saved on the device. View saved orders on the Orders screen.
+- Save customer details and a newsletter preference in Settings.
+- Choose Small, Default or Large text for the app.
 
-A few resources to get you started if this is your first Flutter project:
+The app saves orders locally; it does not process payments.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Run the app
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The app currently supports Android only. You will need Flutter and an Android emulator installed.
+
+From the project folder, install dependencies:
+
+```sh
+flutter pub get
+```
+
+List available emulators, then launch one:
+
+```sh
+flutter emulators
+flutter emulators --launch <emulator_id>
+```
+
+With the emulator running, start the app:
+
+```sh
+flutter run
+```
+
+## Run the tests
+
+```sh
+flutter test
+```
+
+## Screenshots
+
+### Menu
+
+<!-- Add a menu screenshot here -->
+
+### Basket
+
+<!-- Add a basket screenshot here -->

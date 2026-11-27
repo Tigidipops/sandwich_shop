@@ -21,6 +21,7 @@ void main() {
   setUp(() async {
     CartRepository.instance.clear();
     sqfliteFfiInit();
+
     final Database database = await databaseFactoryFfiNoIsolate.openDatabase(
       inMemoryDatabasePath,
       options: OpenDatabaseOptions(
