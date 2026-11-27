@@ -45,9 +45,10 @@ flutter test
 ## Screenshots
 
 ### Menu
+The shop has a Menu that is currently selling two sandwiches and nachos.
 
-<!-- Add a menu screenshot here -->
+![Sandwich menu](assets/images/sandwich_menu.jpeg)
 
 ### Basket
-
-<!-- Add a basket screenshot here -->
+The shop has a basket where items you order are added to.
+![Basket](assets/images/sandwich_basket.jpeg)
